@@ -66,3 +66,35 @@ nie sumuje znaczników i nie wylicza wartości pochodnych.
   Dane XBRL istnieją w zasadzie od 2009 r.
 - Emitenci zagraniczni (20-F) często podają wartości w dwóch walutach —
   obie są zachowane jako osobne wiersze z własną jednostką.
+
+## `build_ai_universe.py` — lista spółek „związanych z AI”
+
+Nie istnieje oficjalny rejestr spółek AI. Próba jest tu zdefiniowana kryterium
+zewnętrznym: **spółki obecne w portfelach tematycznych funduszy ETF poświęconych
+AI**, odczytanych z ich najnowszych publicznych raportów N-PORT w SEC EDGAR.
+
+```bash
+export SEC_USER_AGENT="Nazwa instytucji imie.nazwisko@example.edu"
+python3 build_ai_universe.py --funds-file ai_etfs.txt --out-dir data --raw-dir data/raw_nport
+python3 sec_financials.py --companies-file data/ai_universe_ciks.txt --out data/sec_facts.csv
+```
+
+| Plik | Zawartość |
+|---|---|
+| `data/ai_etf_funds.csv` | każdy fundusz z listy: status, nazwa serii z N-PORT, data portfela, data publikacji, numer accession, adres źródłowy |
+| `data/ai_etf_holdings.csv` | każda bezpośrednia pozycja w akcjach zwykłych (nazwa, LEI, CUSIP, ISIN, kraj, wartość, udział w aktywach netto) |
+| `data/ai_universe.csv` | spółki z przypisanym CIK: liczba funduszy, w których występują, udziały, metoda dopasowania |
+| `data/ai_universe_unmatched.csv` | pozycje bez CIK (głównie emitenci zagraniczni nieraportujący w SEC, nazwy niejednoznaczne) |
+| `data/ai_universe_ciks.txt` | lista CIK dla `sec_financials.py` (próg: `--min-funds N`) |
+
+Ograniczenia, o których warto napisać w opisie próby:
+
+- `ai_etfs.txt` to lista kandydatów sporządzona ręcznie, **nie** wyczerpujący
+  rejestr. Skrypt sprawdza każdy ticker w SEC i odrzuca fundusz, którego nazwa
+  serii w raporcie N-PORT nie zawiera „AI” / „Artificial Intelligence”.
+- Przypisanie emitenta do CIK opiera się na dokładnej, znormalizowanej nazwie
+  (ewentualnie potwierdzonej tickerem). Niczego nie zgaduje — przed analizą
+  należy przejrzeć `ai_universe_unmatched.csv` i kolumnę `match_methods`.
+- Skład pochodzi z jednego, najnowszego raportu każdego funduszu: próba jest
+  dobrana ex post (możliwe obciążenie przeżywalnością i *look-ahead*).
+- Raporty N-PORT są upubliczniane kwartalnie, z opóźnieniem ok. 60 dni.

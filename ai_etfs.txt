@@ -1,0 +1,22 @@
+# Kandydaci: tematyczne fundusze ETF poświęcone AI notowane w USA (tickery).
+# Lista jest punktem wyjścia, a nie oficjalnym rejestrem - może być niepełna.
+# Skrypt weryfikuje każdy ticker w SEC i odrzuca fundusz, jeśli nazwa serii
+# w raporcie N-PORT nie zawiera "AI" / "Artificial Intelligence".
+AIQ
+BOTZ
+ARTY
+THNQ
+ROBT
+WTAI
+CHAT
+IGPT
+XAIX
+IVES
+AIS
+BAI
+AGIX
+LRNZ
+ALAI
+TCAI
+AIFD
+WISE
