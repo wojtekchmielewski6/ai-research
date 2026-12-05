@@ -1,0 +1,6 @@
+# Przykładowa lista spółek (ticker lub CIK, po jednym w wierszu).
+# To tylko ilustracja formatu - zastąp własną próbą badawczą.
+MSFT
+NVDA
+0001652044   # Alphabet Inc. (CIK)
+TSM          # emitent zagraniczny raportujący wg MSSF (20-F)
